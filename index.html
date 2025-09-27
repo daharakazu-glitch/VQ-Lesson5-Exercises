@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5 Exercises 形容詞句・形容詞的用法</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+        }
+        .control-button:hover {
+            transform: scale(1.1);
+            transition: transform 0.2s;
+        }
+        .highlight {
+            color: #E53E3E; /* red-600 */
+            /* text-decoration: underline; */ /* It's already bold, underline might be too much */
+            font-weight: bold;
+        }
+        .placeholder {
+            color: #3B82F6; /* blue-500 */
+            font-weight: bold;
+        }
+        .highlight-exp {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .explanation-panel, .recognition-panel {
+            transition: all 0.3s ease-in-out;
+        }
+        .recording {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Lesson 5 Exercises</h1>
+            <p class="text-gray-600 mt-2">形容詞句・形容詞的用法 練習問題</p>
+        </header>
+
+        <main class="space-y-6" id="main-content">
+            <section>
+                <h2 class="text-2xl font-bold text-gray-700 border-l-4 border-blue-500 pl-4 mb-4">1. 空所補充</h2>
+                <div id="sentences-1" class="space-y-4"></div>
+            </section>
+            <section>
+                <h2 class="text-2xl font-bold text-gray-700 border-l-4 border-green-500 pl-4 mb-4">2. 語句補充</h2>
+                <div id="sentences-2" class="space-y-4"></div>
+            </section>
+            <section>
+                <h2 class="text-2xl font-bold text-gray-700 border-l-4 border-yellow-500 pl-4 mb-4">3. 誤り訂正</h2>
+                <div id="sentences-3" class="space-y-4"></div>
+            </section>
+            <section>
+                <h2 class="text-2xl font-bold text-gray-700 border-l-4 border-purple-500 pl-4 mb-4">4. 語句整序</h2>
+                <div id="sentences-4" class="space-y-4"></div>
+            </section>
+            <section>
+                <h2 class="text-2xl font-bold text-gray-700 border-l-4 border-red-500 pl-4 mb-4">5. 和文英訳</h2>
+                <div id="sentences-5" class="space-y-4"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const sentences = [
+            // 1. 空所補充
+            { id: 1, category: '1', en: "Cheer up! You’ll get <span class='highlight'>another chance</span>.", jp: "元気を出して！またチャンスがあるから。", explanation: "「もう1つのチャンスを得る」と考え，anotherで表す。" },
+            { id: 2, category: '1', en: "Tatsuya regretted buying a <span class='highlight'>used car</span> because of the high cost of repairs.", jp: "タツヤは，修理代が高くつくので中古車を買ったことを後悔した。", explanation: "「中古車」は「使われた車」と考えてused carとするか，secondhand carにする。ハイフンを入れてsecond-hand carとしてもよい。「～したことを後悔する」はregret doing。" },
+            { id: 3, category: '1', en: "She poured <span class='highlight'>boiling water</span> over the tea leaves in the china teapot.", jp: "彼女は陶器製のティーポットに入れた茶葉に沸騰しているお湯を注いだ。", explanation: "「沸騰しているお湯」はboiling water。" },
+            { id: 4, category: '1', en: "We have a room <span class='highlight'>with a good</span> view.", jp: "当館には，眺めの良いお部屋がございます。", explanation: "「良い眺め付きの」と考え，with a nice [good] viewとする。" },
+            { id: 5, category: '1', en: "He is looking for a house <span class='highlight'>to live in</span>.", jp: "彼は住む家を探しているところです。", explanation: "「住むための家」と考え，a house to live inとする。live in a houseが元の形なので，inを忘れないこと。" },
+            // 2. 語句補充
+            { id: 6, category: '2', en: "We should not allow the <span class='highlight'>present situation</span> to continue for our future generations.", jp: "私たちは，未来の世代のために現在の状況が続くようにするべきではない。", explanation: "「現在の状況」はpresent [current] situationで表す。形容詞presentには，「現在の，今の」と名詞を修飾する限定用法と，「出席して，居合わせて」と補語になる叙述用法がある。" },
+            { id: 7, category: '2', en: "After 1820, many people slept on <span class='highlight'>cotton mattresses</span> with metal springs inside them.", jp: "1820年以降，多くの人々は金属のバネが中に入った綿のマットレスで眠った。", explanation: "「綿の」と素材を表す場合，名詞cottonを形容詞的に使ってよい。主語は複数形のmany people。目的語は複数形(cotton mattresses)でも単数形(a cotton mattress)でもよいが，ここでは文末のthemに合わせて複数形にする。" },
+            { id: 8, category: '2', en: "All the people <span class='highlight'>present at the meeting</span> expressed their own opinions.", jp: "その会議の出席者全員が，それぞれ自分の意見を述べた。", explanation: "「会議に出席した人々」と考え，形容詞present以下をpeopleの後に付ける。" },
+            { id: 9, category: '2', en: "People <span class='highlight'>living in the city</span> sometimes feel like visiting the countryside.", jp: "都会に住んでいる人は，時として田舎を訪れたくなる。", explanation: "「～に住んでいる」は現在分詞を使ってliving in ～で表し，peopleを後ろから修飾する。＝People who live in the city sometimes feel like visiting the countryside." },
+            { id: 10, category: '2', en: "Some of the people <span class='highlight'>invited to the party</span> can’t come.", jp: "そのパーティーに招待された人たちのうち何名かは来ることができない。", explanation: "「～に招待された」は過去分詞を使ってinvited to ～で表し，peopleを後ろから修飾する。＝Some of the people who were invited to the party can’t come." },
+            // 3. 誤り訂正
+            { id: 11, category: '3', en: "If we were sensitive to every little <span class='highlight'>change</span>, our brains probably couldn’t cope.", jp: "誤り: changes → change", explanation: "「もしあらゆる小さな変化に敏感なら，脳はおそらく対処できないだろう。」仮定法過去の文。〈every＋単数名詞〉または〈all＋複数名詞〉のいずれかにする。" },
+            { id: 12, category: '3', en: "It was a long, <span class='highlight'>boring</span> movie. I wouldn’t recommend it.", jp: "誤り: bored → boring", explanation: "「長くて退屈な映画でした。お勧めしないです。」bored「 (人が)退屈し た」，boring「退屈させる」を混同しない。" },
+            { id: 13, category: '3', en: "There still remain a number of issues to <span class='highlight'>be discussed</span> before we approve the plan.", jp: "誤り: discussed → be discussed", explanation: "「計画を承認する前に話し合うべきいくつもの問題が未だに残っている。」issues are discussedという関係から，〈受動態の不定詞to be＋過去分詞〉「～されるべき」で表す。" },
+            { id: 14, category: '3', en: "Although Titanic was very expensive to make, it is one of the most successful films ever <span class='highlight'>made</span>.", jp: "誤り: making → made", explanation: "「『タイタニック』は制作にとても金がかかったが，今まで制作された中で最も成功した映画の１つだ。」films were madeという関係から，過去分詞madeを使う。" },
+            // 4. 語句整序
+            { id: 15, category: '4', en: "<span class='highlight'>The news that she had passed</span> the test delighted her parents.", jp: "彼女が試験に合格したという知らせに彼女の両親は大喜びしました。", scrambled: "( she / that / the / passed / news / had )", explanation: "「…という知らせ」は〈news that S’＋V’〉。" },
+            { id: 16, category: '4', en: "If Anna takes two coins on the first turn, <span class='highlight'>she loses the chance of winning</span> the game.", jp: "アンナが初回で 2 枚のコインを取れば，ゲームに勝つ見込みを失う。", scrambled: "( chance / loses / of / she / the / winning )", explanation: "「～する見込み」はa [the] chance of doing。" },
+            { id: 17, category: '4', en: "There is nothing wrong <span class='highlight'>with having something cold to drink</span> when you feel really hot.", jp: "とても暑い時，何か冷たい飲み物を摂取するのは間違っていない。", scrambled: "( cold / drink / having / something / to / with )", explanation: "「何か～する物」something to do を使う。「何か…な～する物」のときは，somethingの 後(不定詞の前)に 形容詞を置く。" },
+            // 5. 和文英訳
+            { id: 18, category: '5', en: "China has achieved <span class='highlight'>remarkable economic development</span> in the past 30 years.", jp: "中国は過去30年で著しい経済発展を遂げた。", explanation: "「過去30年で～を遂げた」の時制は現在完了形。「経済発展」はeconomic development。「30年で」は「～のうちに」を表すinを使って，in the past [last] 30 yearsとする。" },
+            { id: 19, category: '5', en: "I saw many <span class='highlight'>excited supporters</span> outside the stadium.", jp: "競技場の外で，興奮したサポーターをたくさん見ました。", explanation: "「興奮したサポーター」は，excited supporters [fans]。｢競技場｣は(athletic, playing) field / sports ground / (sports) arenaでもよい。" },
+            { id: 20, category: '5', en: "Yesterday afternoon, I <span class='highlight'>ran across</span> my former English teacher.", jp: "昨日の午後，偶然にも前の英語の先生に出会った。", explanation: "「前の～」はformer ～で表す。「～に偶然出会う」は，run across ～, come across ～のほかに，run into ～やbump into ～という表現がある。" },
+            { id: 21, category: '5', en: "I agree with the idea that <span class='highlight'>anime is a part of Japanese culture</span>.", jp: "アニメは日本文化の一部であるという考えに賛成だ。", explanation: "「…であるという考え」は，〈the idea that S’＋V’〉で表す。｢～に賛成である｣はagree with ～。" },
+            { id: 22, category: '5', en: "Watching TV can inhibit <span class='highlight'>children’s ability to pay attention</span> for long periods of time.", jp: "テレビを見ることは，長時間注意を払う子どもの能力を弱める可能性がある。", explanation: "「～する能力」は，ability to do を使って表現できる。" }
+        ];
+        
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        let mediaRecorder;
+        let mediaStream;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+        } else {
+            console.log("Speech Recognition Not Supported");
+        }
+
+        function calculateSimilarity(s1, s2) {
+            let longer = s1;
+            let shorter = s2;
+            if (s1.length < s2.length) {
+                longer = s2;
+                shorter = s1;
+            }
+            let longerLength = longer.length;
+            if (longerLength === 0) {
+                return 1.0;
+            }
+            return (longerLength - editDistance(longer, shorter)) / parseFloat(longerLength);
+        }
+
+        function editDistance(s1, s2) {
+            s1 = s1.toLowerCase();
+            s2 = s2.toLowerCase();
+
+            const costs = new Array();
+            for (let i = 0; i <= s1.length; i++) {
+                let lastValue = i;
+                for (let j = 0; j <= s2.length; j++) {
+                    if (i == 0) {
+                        costs[j] = j;
+                    } else {
+                        if (j > 0) {
+                            let newValue = costs[j - 1];
+                            if (s1.charAt(i - 1) != s2.charAt(j - 1))
+                                newValue = Math.min(Math.min(newValue, lastValue),
+                                    costs[j]) + 1;
+                            costs[j - 1] = lastValue;
+                            lastValue = newValue;
+                        }
+                    }
+                }
+                if (i > 0)
+                    costs[s2.length] = lastValue;
+            }
+            return costs[s2.length];
+        }
+
+
+        function handleRecording(sentence, recordButton, resultPanel) {
+            if (!recognition) {
+                resultPanel.innerHTML = `<p class="text-red-500">お使いのブラウザは音声認識に対応していません。</p>`;
+                return;
+            }
+
+            if (recordButton.classList.contains('recording')) {
+                recognition.stop(); // This will trigger onend, which handles stopping mediaRecorder
+                return;
+            }
+            
+            resultPanel.innerHTML = ''; // Clear previous results
+
+            navigator.mediaDevices.getUserMedia({ audio: true })
+                .then(stream => {
+                    mediaStream = stream; // Store the stream
+                    mediaRecorder = new MediaRecorder(stream);
+                    let audioChunks = [];
+
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        if (audioChunks.length === 0) return;
+
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        
+                        // Append playback controls if the result panel is already populated
+                        if (resultPanel.innerHTML.trim() !== '' && !resultPanel.querySelector('.playback-div')) {
+                            const playbackDiv = document.createElement('div');
+                            playbackDiv.className = 'playback-div flex items-center space-x-2 mt-3 pt-3 border-t border-gray-200';
+                            playbackDiv.innerHTML = `
+                                <button class="control-button p-2 rounded-full bg-indigo-500 text-white hover:bg-indigo-600 focus:outline-none">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                                <p class="text-sm text-gray-600">自分の音声を確認する</p>
+                            `;
+                            const audioPlayer = new Audio(audioUrl);
+                            playbackDiv.querySelector('button').onclick = () => {
+                                audioPlayer.play();
+                            };
+                            
+                            resultPanel.appendChild(playbackDiv);
+                        }
+                        audioChunks = []; // Reset chunks for next recording
+                    };
+
+                    recognition.start();
+
+                    recognition.onstart = () => {
+                        recordButton.classList.add('recording');
+                        recordButton.classList.remove('bg-green-500');
+                        recordButton.classList.add('bg-red-500');
+                        recordButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10h.01M15 10h.01M9 14h6" /></svg>`; // Stop icon
+                        resultPanel.innerHTML = `<p class="text-gray-500">録音中...</p>`;
+                        mediaRecorder.start();
+                    };
+
+                    recognition.onend = () => {
+                        recordButton.classList.remove('recording');
+                        recordButton.classList.remove('bg-red-500');
+                        recordButton.classList.add('bg-green-500');
+                        recordButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v3a3 3 0 01-3 3z" /></svg>`; // Mic icon
+                        
+                        if (mediaRecorder && mediaRecorder.state === 'recording') {
+                            mediaRecorder.stop();
+                        }
+                        if (mediaStream) {
+                            mediaStream.getTracks().forEach(track => track.stop()); // Stop the mic
+                        }
+                    };
+
+                    recognition.onresult = (event) => {
+                        if (!event.results || !event.results[0] || !event.results[0][0] || !event.results[0][0].transcript) {
+                            console.warn("Speech recognition result was empty or invalid.");
+                            resultPanel.innerHTML = `<p class="text-yellow-600">音声を認識できませんでした。もう一度お試しください。</p>`;
+                            return;
+                        }
+
+                        const transcript = event.results[0][0].transcript;
+                        const cleanOriginal = sentence;
+                        const cleanTranscript = transcript.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s\s+/g, ' ').trim().toLowerCase();
+                        
+                        const similarity = calculateSimilarity(cleanOriginal, cleanTranscript);
+                        const score = Math.round(similarity * 100);
+
+                        let feedback = '';
+                        let colorClass = '';
+                        if (score >= 85) {
+                            feedback = '素晴らしい！';
+                            colorClass = 'text-green-600';
+                        } else if (score >= 65) {
+                            feedback = '惜しい！';
+                            colorClass = 'text-yellow-600';
+                        } else {
+                            feedback = 'もう一度！';
+                            colorClass = 'text-red-600';
+                        }
+                        
+                        const resultDiv = document.createElement('div');
+                        resultDiv.innerHTML = `
+                            <p class="text-gray-800">あなたの発音: 「${transcript}」</p>
+                            <div class="flex items-center mt-2">
+                                <p class="font-bold ${colorClass}">${feedback}</p>
+                                <p class="ml-4 text-sm text-gray-600">スコア: ${score}点</p>
+                            </div>
+                        `;
+                        // Clear the panel and add the new results
+                        resultPanel.innerHTML = '';
+                        resultPanel.appendChild(resultDiv);
+                    };
+
+                    recognition.onerror = (event) => {
+                         resultPanel.innerHTML = `<p class="text-red-500">エラーが発生しました: ${event.error}</p>`;
+                         // Ensure everything stops on error
+                         if (mediaRecorder && mediaRecorder.state === 'recording') {
+                            mediaRecorder.stop();
+                         }
+                         if (mediaStream) {
+                            mediaStream.getTracks().forEach(track => track.stop());
+                         }
+                    };
+                })
+                .catch(err => {
+                    console.error("getUserMedia error:", err);
+                    resultPanel.innerHTML = `<p class="text-red-500">マイクへのアクセス許可が必要です。ブラウザの設定を確認し、ページを再読み込みしてください。</p>`;
+                });
+        }
+
+
+        function createSentenceCard(sentence) {
+            const card = document.createElement('div');
+            card.className = 'bg-white p-4 rounded-lg shadow-md';
+            
+            const contentAndControls = document.createElement('div');
+            contentAndControls.className = 'flex items-start space-x-4';
+
+            const numberDiv = document.createElement('div');
+            numberDiv.className = 'flex-shrink-0 bg-gray-200 text-gray-700 font-bold rounded-full h-8 w-8 flex items-center justify-center text-sm';
+            numberDiv.textContent = String(sentence.id);
+
+            const textContentDiv = document.createElement('div');
+            textContentDiv.className = 'flex-grow';
+
+            const enP = document.createElement('p');
+            enP.className = 'text-lg text-gray-800 font-medium';
+
+            const jpP = document.createElement('p');
+            jpP.className = 'text-gray-600 mt-1';
+            jpP.textContent = sentence.jp;
+
+            const controlsDiv = document.createElement('div');
+            controlsDiv.className = 'flex flex-col space-y-2 ml-2';
+
+            const audioButton = document.createElement('button');
+            audioButton.className = 'control-button p-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 focus:outline-none';
+            audioButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
+            audioButton.onclick = () => {
+                if (speechSynthesis.speaking) speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(sentence.en.replace(/<[^>]*>?/gm, ''));
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            };
+
+            const recordButton = document.createElement('button');
+            recordButton.className = 'control-button p-2 rounded-full bg-green-500 text-white hover:bg-green-600 focus:outline-none';
+            recordButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v3a3 3 0 01-3 3z" /></svg>`;
+
+            const buttonGroup = document.createElement('div');
+            buttonGroup.className = 'flex items-center space-x-2';
+
+            const toggleAnswerButton = document.createElement('button');
+            toggleAnswerButton.className = 'control-button text-xs px-2 py-1 bg-yellow-400 text-yellow-800 rounded-md hover:bg-yellow-500';
+            toggleAnswerButton.textContent = '解答表示';
+
+            const toggleButton = document.createElement('button');
+            toggleButton.className = 'control-button text-xs px-2 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300';
+            toggleButton.textContent = '解説';
+
+            // --- Logic for Toggling Answers ---
+            let isAnswerShown = false; // Use a state variable for robust toggling
+
+            if (sentence.category === '5') {
+                 // 和文英訳
+                enP.innerHTML = sentence.en;
+                enP.classList.add('hidden');
+                toggleAnswerButton.onclick = () => {
+                    isAnswerShown = !isAnswerShown;
+                    enP.classList.toggle('hidden');
+                    toggleAnswerButton.textContent = isAnswerShown ? '解答非表示' : '解答表示';
+                };
+            } else if (sentence.category === '4') {
+                // 語句整序
+                const correctSentenceHTML = sentence.en;
+                const scrambledSentenceHTML = sentence.en.replace(/<span class='highlight'>.*?<\/span>/, `<span class='placeholder'>${sentence.scrambled}</span>`);
+                enP.innerHTML = scrambledSentenceHTML; // Show scrambled by default
+                toggleAnswerButton.onclick = () => {
+                    isAnswerShown = !isAnswerShown;
+                    if (isAnswerShown) {
+                        enP.innerHTML = correctSentenceHTML;
+                        toggleAnswerButton.textContent = '解答非表示';
+                    } else {
+                        enP.innerHTML = scrambledSentenceHTML;
+                        toggleAnswerButton.textContent = '解答表示';
+                    }
+                };
+            } else if (sentence.category === '3') {
+                // 誤り訂正
+                const incorrectWord = sentence.jp.split('→')[0].split(': ')[1].trim();
+                const incorrectSentenceHTML = sentence.en.replace(/<span class='highlight'>.*?<\/span>/, `<span class='placeholder'>${incorrectWord}</span>`);
+                const correctSentenceHTML = sentence.en;
+                enP.innerHTML = incorrectSentenceHTML; // Show incorrect sentence by default
+                toggleAnswerButton.onclick = () => {
+                    isAnswerShown = !isAnswerShown;
+                    if (isAnswerShown) {
+                        enP.innerHTML = correctSentenceHTML;
+                        toggleAnswerButton.textContent = '解答非表示';
+                    } else {
+                        enP.innerHTML = incorrectSentenceHTML;
+                        toggleAnswerButton.textContent = '解答表示';
+                    }
+                };
+            } else { // Categories '1' & '2' - 空所補充 & 語句補充
+                const highlightRegex = /<span class='highlight'>(.*?)<\/span>/;
+                const parts = sentence.en.split(highlightRegex);
+                if (parts.length === 3) {
+                    enP.appendChild(document.createTextNode(parts[0]));
+                    const highlightSpan = document.createElement('span');
+                    highlightSpan.className = 'highlight hidden';
+                    highlightSpan.innerHTML = parts[1];
+                    const placeholderSpan = document.createElement('span');
+                    placeholderSpan.className = 'placeholder';
+                    if (sentence.category === '1') {
+                        const wordCount = parts[1].trim().split(/\s+/).filter(Boolean).length;
+                        placeholderSpan.textContent = Array(wordCount).fill('( _____ )').join(' ');
+                    } else { // category '2'
+                        placeholderSpan.textContent = '( ______________ )';
+                    }
+                    enP.appendChild(highlightSpan);
+                    enP.appendChild(placeholderSpan);
+                    enP.appendChild(document.createTextNode(parts[2]));
+                    toggleAnswerButton.onclick = () => {
+                        highlightSpan.classList.toggle('hidden');
+                        placeholderSpan.classList.toggle('hidden');
+                        isAnswerShown = !isAnswerShown;
+                        toggleAnswerButton.textContent = isAnswerShown ? '解答非表示' : '解答表示';
+                    };
+                } else {
+                    enP.innerHTML = sentence.en; // Fallback
+                    toggleAnswerButton.style.display = 'none';
+                }
+            }
+            
+            textContentDiv.appendChild(enP);
+            textContentDiv.appendChild(jpP);
+            
+            buttonGroup.appendChild(toggleAnswerButton);
+            buttonGroup.appendChild(toggleButton);
+
+            controlsDiv.appendChild(audioButton);
+            controlsDiv.appendChild(recordButton);
+            controlsDiv.appendChild(buttonGroup);
+            
+            contentAndControls.appendChild(numberDiv);
+            contentAndControls.appendChild(textContentDiv);
+            contentAndControls.appendChild(controlsDiv);
+
+            const explanationPanel = document.createElement('div');
+            explanationPanel.className = 'explanation-panel hidden mt-3 pt-3 border-t border-gray-200';
+            explanationPanel.innerHTML = `<p class="text-gray-700 bg-gray-50 p-3 rounded-md">${sentence.explanation}</p>`;
+            toggleButton.onclick = () => {
+                explanationPanel.classList.toggle('hidden');
+            };
+
+            const recognitionPanel = document.createElement('div');
+            recognitionPanel.className = 'recognition-panel mt-3 pt-3 border-t border-gray-200';
+
+            recordButton.onclick = () => handleRecording(sentence.en.replace(/<[^>]*>?/gm, ''), recordButton, recognitionPanel);
+
+            card.appendChild(contentAndControls);
+            card.appendChild(explanationPanel);
+            card.appendChild(recognitionPanel);
+
+            return card;
+        }
+
+        function renderSentences() {
+            if (!SpeechRecognition) {
+                const mainContent = document.getElementById('main-content');
+                const warning = document.createElement('div');
+                warning.className = 'bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-md';
+                warning.innerHTML = '<p class="font-bold">音声認識機能が利用できません</p><p>お使いのブラウザは音声認識に対応していないか、マイクへのアクセスが許可されていません。発音練習機能を利用するには、Google Chromeなどの対応ブラウザをご利用ください。</p>';
+                mainContent.prepend(warning);
+            }
+            
+            const containers = {
+                '1': document.getElementById('sentences-1'),
+                '2': document.getElementById('sentences-2'),
+                '3': document.getElementById('sentences-3'),
+                '4': document.getElementById('sentences-4'),
+                '5': document.getElementById('sentences-5'),
+            };
+
+            sentences.forEach(sentence => {
+                const card = createSentenceCard(sentence);
+                if (containers[sentence.category]) {
+                    containers[sentence.category].appendChild(card);
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderSentences);
+    </script>
+</body>
+</html>
